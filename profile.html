@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — BRIx Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="profile">
+  <div id="loading-screen">
+    <div class="loader-logo">BRIx Shop</div>
+    <div class="spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <main class="container">
+    <h1 class="page-title">👤 Profil Saya</h1>
+
+    <div class="glass fade-in" style="padding:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <div class="nav-avatar" id="profile-avatar" style="width:70px;height:70px;font-size:1.8rem">?</div>
+      <div style="flex:1;min-width:180px">
+        <div style="font-size:1.3rem;font-weight:700" id="profile-name">—</div>
+        <div style="color:var(--muted)" id="profile-email">—</div>
+        <span class="chip active" style="margin-top:8px;display:inline-block" id="profile-role">Member</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="stat-grid">
+        <div class="stat-card glass"><div class="stat-num" id="p-stat-orders">0</div><div class="stat-label">Pesanan</div></div>
+        <div class="stat-card glass"><div class="stat-num" id="p-stat-spent">Rp 0</div><div class="stat-label">Total Belanja</div></div>
+        <div class="stat-card glass"><div class="stat-num" id="p-stat-balance">Rp 0</div><div class="stat-label">Saldo</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="section-head"><h2><span class="accent-bar"></span>🧾 Riwayat Pembelian</h2></div>
+      <div id="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>BRIx Shop</strong> — Marketplace Produk Digital Premium</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

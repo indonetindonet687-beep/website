@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin — BRIx Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin">
+  <div id="loading-screen">
+    <div class="loader-logo">BRIx Shop</div>
+    <div class="spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <main class="container">
+    <h1 class="page-title">🛠️ Dashboard Admin</h1>
+
+    <!-- Statistik -->
+    <div class="stat-grid">
+      <div class="stat-card glass"><div class="stat-num" id="a-stat-products">0</div><div class="stat-label">Total Produk</div></div>
+      <div class="stat-card glass"><div class="stat-num" id="a-stat-sold">0</div><div class="stat-label">Total Terjual</div></div>
+      <div class="stat-card glass"><div class="stat-num" id="a-stat-revenue">Rp 0</div><div class="stat-label">Estimasi Omzet</div></div>
+      <div class="stat-card glass"><div class="stat-num" id="a-stat-users">0</div><div class="stat-label">Total User</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="products">📦 Produk</button>
+      <button class="admin-tab" data-tab="categories">🗂️ Kategori</button>
+      <button class="admin-tab" data-tab="banners">🖼️ Banner</button>
+      <button class="admin-tab" data-tab="wallets">💰 Saldo User</button>
+      <button class="admin-tab" data-tab="settings">⚙️ Pengaturan</button>
+    </div>
+
+    <!-- Panel Produk -->
+    <div class="admin-panel active" id="panel-products">
+      <div class="admin-grid">
+        <form class="glass admin-product-form" id="admin-product-form" style="padding:20px">
+          <h3 id="form-title" style="margin-bottom:14px">Tambah Produk</h3>
+          <div class="field"><label>Nama Produk</label><input class="input" id="prod-name" required /></div>
+          <div class="field"><label>Kategori</label><select id="prod-cat"></select></div>
+          <div class="field"><label>Harga (Rp)</label><input class="input" id="prod-price" type="number" min="0" required /></div>
+          <div class="field"><label>Harga Asli / coret (opsional)</label><input class="input" id="prod-original" type="number" min="0" /></div>
+          <div class="field">
+            <label>Gambar Produk</label>
+            <input class="input" id="prod-image-file" type="file" accept="image/*" />
+            <input type="hidden" id="prod-icon" />
+            <div id="prod-image-preview" style="margin-top:10px;display:none">
+              <img id="prod-image-thumb" alt="preview" style="width:90px;height:90px;border-radius:10px;object-fit:cover;border:1px solid var(--border)" />
+              <button type="button" class="btn btn-sm btn-ghost" id="prod-image-clear" style="margin-left:8px">Hapus gambar</button>
+            </div>
+            <span style="color:var(--muted);font-size:0.76rem">Kosongkan untuk pakai emoji default 📦. Gambar otomatis dikompres.</span>
+          </div>
+          <div class="field"><label>Rating (0-5)</label><input class="input" id="prod-rating" type="number" min="0" max="5" step="0.1" /></div>
+          <div class="field"><label>Deskripsi</label><textarea id="prod-desc" rows="3"></textarea></div>
+          <div class="tag-actions">
+            <button type="submit" class="btn btn-primary" id="prod-submit">Tambah Produk</button>
+            <button type="button" class="btn btn-ghost" id="prod-reset">Reset</button>
+          </div>
+        </form>
+
+        <div class="glass table-wrap" style="padding:20px">
+          <h3 style="margin-bottom:14px">Daftar Produk</h3>
+          <table class="data-table">
+            <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Terjual</th><th>Aksi</th></tr></thead>
+            <tbody id="admin-product-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Kategori -->
+    <div class="admin-panel" id="panel-categories">
+      <div class="admin-grid">
+        <form class="glass" id="admin-cat-form" style="padding:20px">
+          <h3 style="margin-bottom:14px">Tambah Kategori</h3>
+          <div class="field"><label>Nama Kategori</label><input class="input" id="cat-name" required /></div>
+          <div class="field"><label>Ikon emoji</label><input class="input" id="cat-icon" placeholder="📦" /></div>
+          <button type="submit" class="btn btn-primary">Tambah Kategori</button>
+        </form>
+        <div class="glass table-wrap" style="padding:20px">
+          <h3 style="margin-bottom:14px">Daftar Kategori</h3>
+          <table class="data-table">
+            <thead><tr><th>Ikon</th><th>Nama</th><th>ID</th><th>Aksi</th></tr></thead>
+            <tbody id="admin-cat-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Banner -->
+    <div class="admin-panel" id="panel-banners">
+      <div class="admin-grid">
+        <form class="glass" id="admin-banner-form" style="padding:20px">
+          <h3 style="margin-bottom:14px">Tambah Banner</h3>
+          <div class="field"><label>Judul</label><input class="input" id="banner-title" required /></div>
+          <div class="field"><label>Teks</label><textarea id="banner-text" rows="3"></textarea></div>
+          <button type="submit" class="btn btn-primary">Tambah Banner</button>
+        </form>
+        <div class="glass table-wrap" style="padding:20px">
+          <h3 style="margin-bottom:14px">Daftar Banner</h3>
+          <table class="data-table">
+            <thead><tr><th>Judul</th><th>Teks</th><th>Aksi</th></tr></thead>
+            <tbody id="admin-banner-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Saldo & Manajemen User -->
+    <div class="admin-panel" id="panel-wallets">
+      <div class="admin-grid">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <form class="glass" id="admin-adduser-form" style="padding:20px">
+            <h3 style="margin-bottom:14px">➕ Tambah User</h3>
+            <div class="field"><label>Nama</label><input class="input" id="newuser-name" placeholder="Nama lengkap" required /></div>
+            <div class="field"><label>Email</label><input class="input" id="newuser-email" type="email" placeholder="nama@email.com" required /></div>
+            <div class="field"><label>Password</label><input class="input" id="newuser-password" placeholder="Min 6 karakter" required /></div>
+            <div class="field">
+              <label>Role</label>
+              <select id="newuser-role">
+                <option value="user">User (pembeli)</option>
+                <option value="admin">Admin (akses dashboard)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Buat Akun</button>
+          </form>
+
+          <form class="glass" id="admin-wallet-form" style="padding:20px">
+            <h3 style="margin-bottom:14px">💰 Tambah Saldo User</h3>
+            <p style="color:var(--muted);font-size:0.84rem;margin-bottom:14px">Setelah pembeli konfirmasi pembayaran via WhatsApp, isi saldo mereka di sini.</p>
+            <div class="field"><label>Pilih User</label><select id="wallet-user"></select></div>
+            <div class="field"><label>Nominal (Rp)</label><input class="input" id="wallet-amount" type="number" min="1000" placeholder="100000" required /></div>
+            <button type="submit" class="btn btn-primary">Tambahkan Saldo</button>
+          </form>
+        </div>
+
+        <div class="glass table-wrap" style="padding:20px">
+          <h3 style="margin-bottom:14px">Daftar User & Saldo</h3>
+          <table class="data-table">
+            <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Saldo</th><th>Aksi</th></tr></thead>
+            <tbody id="admin-wallet-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Pengaturan -->
+    <div class="admin-panel" id="panel-settings">
+      <form class="glass" id="admin-settings-form" style="padding:24px;max-width:640px">
+        <h3 style="margin-bottom:6px">⚙️ Pengaturan Situs</h3>
+        <p style="color:var(--muted);font-size:0.84rem;margin-bottom:18px">Ubah identitas & tampilan global. Berlaku di semua halaman.</p>
+
+        <div class="detail-section-title">🏷️ Brand</div>
+        <div class="field"><label>Nama Brand</label><input class="input" id="set-brand" placeholder="BRIx Shop" /></div>
+        <div class="field">
+          <label>Logo (huruf/emoji atau upload gambar)</label>
+          <input class="input" id="set-logo-text" placeholder="B" />
+          <input class="input" id="set-logo-file" type="file" accept="image/*" style="margin-top:8px" />
+          <div id="set-logo-preview" style="margin-top:8px;display:none">
+            <img id="set-logo-thumb" alt="" style="height:40px;border-radius:6px" />
+            <button type="button" class="btn btn-sm btn-ghost" id="set-logo-clear" style="margin-left:8px">Hapus</button>
+          </div>
+        </div>
+
+        <div class="detail-section-title">⏳ Loading Screen</div>
+        <div class="field"><label>Teks Loading</label><input class="input" id="set-loader-text" placeholder="BRIx Shop" /></div>
+        <div class="field">
+          <label>Ikon Loading (emoji atau upload gambar, opsional)</label>
+          <input class="input" id="set-loader-icon-text" placeholder="contoh: 🛍️" />
+          <input class="input" id="set-loader-file" type="file" accept="image/*" style="margin-top:8px" />
+          <div id="set-loader-preview" style="margin-top:8px;display:none">
+            <img id="set-loader-thumb" alt="" style="height:50px;border-radius:6px" />
+            <button type="button" class="btn btn-sm btn-ghost" id="set-loader-clear" style="margin-left:8px">Hapus</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Gaya Animasi Loading</label>
+          <select id="set-loader-style">
+            <option value="spinner">Spinner (lingkaran berputar)</option>
+            <option value="pulse">Pulse (teks berdenyut)</option>
+            <option value="dots">Tanpa spinner (ikon saja)</option>
+          </select>
+        </div>
+
+        <div class="detail-section-title">🎨 Tampilan</div>
+        <div class="field"><label>Warna Utama</label><input class="input" id="set-color" type="color" style="height:46px;padding:4px" /></div>
+        <div class="field">
+          <label>Tema Default (pengunjung baru)</label>
+          <select id="set-theme"><option value="light">Light Mode</option><option value="dark">Dark Mode</option></select>
+        </div>
+
+        <div class="detail-section-title">📞 Kontak & Footer</div>
+        <div class="field"><label>Nomor WhatsApp Admin (format 62…)</label><input class="input" id="set-wa" placeholder="6283196415816" /></div>
+        <div class="field"><label>Teks Footer</label><input class="input" id="set-footer" placeholder="Marketplace Produk Digital Premium" /></div>
+
+        <div class="tag-actions" style="margin-top:8px">
+          <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan</button>
+          <button type="button" class="btn btn-ghost" id="set-reset">Kembalikan Default</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><strong>BRIx Shop</strong> — Dashboard Admin</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — BRIx Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="login">
+  <div class="auth-wrap">
+    <div class="auth-card glass fade-in">
+      <div class="logo"><span class="logo-badge">B</span><span>RIx Shop</span></div>
+      <p class="auth-sub">Marketplace produk digital premium</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email / Username</label>
+          <input type="text" id="login-email" placeholder="nama@email.com" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+          <span class="err" id="login-error"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+
+      <p class="auth-switch">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

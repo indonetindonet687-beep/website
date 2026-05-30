@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produk — BRIx Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="products">
+  <div id="loading-screen">
+    <div class="loader-logo">BRIx Shop</div>
+    <div class="spinner"></div>
+  </div>
+
+  <div id="navbar"></div>
+
+  <main class="container">
+    <h1 class="page-title">Semua Produk</h1>
+    <p class="page-sub" id="result-count">memuat...</p>
+
+    <form id="prod-search-form" class="search-bar" style="margin-bottom:16px;max-width:480px">
+      <input type="search" id="prod-search" placeholder="Cari produk..." />
+      <button type="submit">🔍</button>
+    </form>
+
+    <div class="chip-row" id="cat-chips"></div>
+
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <select id="sort-select" style="max-width:200px">
+        <option value="pop">Terlaris</option>
+        <option value="low">Harga Termurah</option>
+        <option value="high">Harga Tertinggi</option>
+        <option value="rating">Rating Tertinggi</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="grid-products"></div>
+  </main>
+
+  <footer class="footer">
+    <p><strong>BRIx Shop</strong> — Marketplace Produk Digital Premium</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
